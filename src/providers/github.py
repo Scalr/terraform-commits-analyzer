@@ -53,7 +53,7 @@ class GitHubProvider(GitProvider):
                 repo.remotes.origin.pull()
                 return repo_path
             except Exception as e:
-                print(f"Error updating repository {repo_name}: {str(e)}")
+                print(f"Error updating repository {repo_name}: {str(e).replace(self.token, '*****')}")
                 return None
         
         # Clone repository
@@ -68,7 +68,7 @@ class GitHubProvider(GitProvider):
             git.Repo.clone_from(clone_url, repo_path)
             return repo_path
         except Exception as e:
-            print(f"Error cloning repository {repo_name}: {str(e)}")
+            print(f"Error cloning repository {repo_name}: {str(e).replace(self.token, '*****')}")
             if "Authentication failed" in str(e):
                 print("Authentication failed. Please check your GitHub token permissions.")
                 print("Required permissions: repo (Full control of private repositories)")
